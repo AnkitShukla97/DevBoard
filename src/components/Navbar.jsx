@@ -1,4 +1,5 @@
 import { Menu, Terminal } from "lucide-react";
+import {NavLink} from "react-router-dom";
 import { useAppSelector } from "../app/hooks";
 import ThemeToggle from "./ThemeToggle";
 
@@ -27,9 +28,11 @@ export default function Navbar({ onMenuClick }) {
           <p className="text-sm font-medium">{user?.name}</p>
           <p className="text-xs text-dev-muted">{user?.targetRole}</p>
         </div>
+        <NavLink to="/settings">
         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-dev-accent/20 font-mono text-sm font-bold text-dev-accent">
-          {user?.name?.charAt(0) ?? "D"}
-        </div>
+            {user?.name?.charAt(0) ?? "D"}
+          </div>
+        </NavLink>
       </div>
     </header>
   );

@@ -55,9 +55,6 @@ export default function Sidebar({ open, onClose }) {
   return (
     <>
       <aside className="hidden w-56 shrink-0 flex-col border-r border-dev-border bg-dev-surface md:flex">
-        <div className="border-b border-dev-border p-4">
-          <p className="font-mono text-xs text-dev-muted">// navigation</p>
-        </div>
         {nav}
       </aside>
 
