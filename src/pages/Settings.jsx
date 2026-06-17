@@ -16,8 +16,14 @@ export default function Settings() {
 
   const exportData = () => {
     const blob = new Blob(
-      [JSON.stringify({ tasks, habits, notes, exportedAt: new Date().toISOString() }, null, 2)],
-      { type: "application/json" }
+      [
+        JSON.stringify(
+          { tasks, habits, notes, exportedAt: new Date().toISOString() },
+          null,
+          2,
+        ),
+      ],
+      { type: "application/json" },
     );
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -37,7 +43,9 @@ export default function Settings() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Settings</h1>
-        <p className="mt-1 text-sm text-dev-muted">Profile, theme, and data management.</p>
+        <p className="mt-1 text-sm text-dev-muted">
+          Profile, theme, and data management.
+        </p>
       </div>
 
       <div className="card">
@@ -48,7 +56,9 @@ export default function Settings() {
           <div>
             <h2 className="font-semibold">{user?.name}</h2>
             <p className="text-sm text-dev-muted">{user?.email}</p>
-            <p className="mt-1 font-mono text-xs text-dev-accent">{user?.role}</p>
+            <p className="mt-1 font-mono text-xs text-dev-accent">
+              {user?.role}
+            </p>
           </div>
         </div>
         <dl className="mt-4 grid gap-2 border-t border-dev-border pt-4 text-sm">
@@ -63,17 +73,21 @@ export default function Settings() {
         </dl>
       </div>
 
-      <div className="card flex items-center justify-between">
+      {/* <div className="card flex items-center justify-between">
         <div>
           <h3 className="font-medium">Appearance</h3>
           <p className="text-sm text-dev-muted">Current: {mode} mode</p>
         </div>
         <ThemeToggle />
-      </div>
+      </div> */}
 
       <div className="card space-y-3">
         <h3 className="font-medium">Data</h3>
-        <button type="button" className="btn-ghost w-full justify-start" onClick={exportData}>
+        <button
+          type="button"
+          className="btn-ghost w-full justify-start"
+          onClick={exportData}
+        >
           <Download className="h-4 w-4" />
           Export JSON backup
         </button>
