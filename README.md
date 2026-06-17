@@ -48,7 +48,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) — use **any email** or click **Use demo credentials**, then sign in.
+Open (https://dev-board-pearl.vercel.app/) — use **any email** or click **Use demo credentials**, then sign in.
 
 ```bash
 npm run build    # production build
